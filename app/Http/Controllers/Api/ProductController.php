@@ -10,9 +10,6 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $query = Product::with('category');
@@ -26,9 +23,6 @@ class ProductController extends Controller
         return ProductResource::collection($products);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(ProductRequest $request)
     {
         $product = Product::create($request->validated());
@@ -36,9 +30,6 @@ class ProductController extends Controller
         return new ProductResource($product);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         $product = Product::with('category')->findOrFail($id);
@@ -46,9 +37,6 @@ class ProductController extends Controller
         return new ProductResource($product);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(ProductRequest $request, string $id)
     {
         $product = Product::findOrFail($id);
@@ -57,9 +45,6 @@ class ProductController extends Controller
         return new ProductResource($product);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         $product = Product::findOrFail($id);
